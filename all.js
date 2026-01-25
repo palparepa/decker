@@ -10886,6 +10886,23 @@ function OnDecrypt() {
 		DoRunProgram(pProgram);
 }
 
+function OnQuickSave() {
+	if (GameFile.lastSlot === null) return;
+	if (g_pChar.m_bIronMan && g_pChar.m_bOnRun && g_pChar.m_nRunTime) {
+		Popup.alert("Ironmen don't need to save in the matrix.");
+		return;
+	}
+	GameFile.Save(GameFile.lastSlot);
+	Popup.alert("The game has been saved.");
+}
+
+function OnQuickLoad() {
+	if (GameFile.lastSlot === null) return;
+	Popup.confirm("Are you sure you want to lose the current game?").onYes(() => {
+		GameFile.Load(GameFile.lastSlot);
+	});
+}
+
 
 
 function OnOptions() {
@@ -10921,6 +10938,8 @@ function OnKeyPress(event) {
 		case "R": case "r": OnRelocate(); break;
 		case "C": case "c": OnDecrypt(); break;
 		case "U": case "u": OnUseNode(); break;
+		case "[":           OnQuickSave(); break;
+		case "]":           OnQuickLoad(); break;
 		default: return;
 	}
 	event.preventDefault();
